@@ -28,10 +28,10 @@ public:
 
 protected:
 
-	FText Text;
-
 	TSharedPtr<SButton> Button;
 	TSharedPtr<STextBlock> TextBlock;
+
+	FText Text;
 
 	FTextBlockStyle DefaultTextStyle;
 

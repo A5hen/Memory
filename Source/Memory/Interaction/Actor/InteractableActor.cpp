@@ -2,23 +2,14 @@
 
 
 #include "InteractableActor.h"
-#include "Components/WidgetComponent.h"//
 #include "Components/SphereComponent.h"//
-#include "Memory/UI/OptionWidgetContainer.h"//
-#include "Memory/UI/OptionWidget.h"//
 
 AInteractableActor::AInteractableActor()
 {
 	PrimaryActorTick.bCanEverTick = false;
 
-	RootSphere = CreateDefaultSubobject<USphereComponent>("RootSphere");
-	RootSphere->SetupAttachment(GetRootComponent());
-
-	WidgetContainer = CreateDefaultSubobject<UWidgetComponent>("WidgetContainer");
-	WidgetContainer->SetupAttachment(RootSphere);
-
-	WidgetContainer->SetWidgetSpace(EWidgetSpace::World);
-	WidgetContainer->SetVisibility(false);
+	InteractionSphere = CreateDefaultSubobject<USphereComponent>("InteractionSphere");
+	InteractionSphere->SetupAttachment(GetRootComponent());
 }
 
 void AInteractableActor::Tick(float DeltaTime)
@@ -37,37 +28,9 @@ void AInteractableActor::GatherInteractionOptions(const FInteractionQuery& Inter
 void AInteractableActor::BeginPlay()
 {
 	Super::BeginPlay();
-	
-	UOptionWidgetContainer* OptionContainer = Cast<UOptionWidgetContainer>(WidgetContainer->GetUserWidgetObject());
-	if (OptionContainer)
-	{
-		for (const FInteractionOption& InteractionOption : InteractionOptions)
-		{
-			UOptionWidget* OptionWidget = CreateWidget<UOptionWidget>(GetWorld(), OptionWidgetClass);
-			OptionWidget->SetOptionText(InteractionOption.Option);
-
-			OptionContainer->AddOptionWidget(InteractionOption.OptionIndex, OptionWidget);
-		}
-	}
 }
 
 void AInteractableActor::Destroyed()
 {
-	if (UWorld* World = GetWorld())
-	{
-		World->GetTimerManager().ClearTimer(TimerHandle);
-	}
-
 	Super::Destroyed();
-}
-
-void AInteractableActor::FacingPlayer()
-{
-	if (UWorld* World = GetWorld())
-	{
-		FRotator CameraRotation = World->GetFirstPlayerController()->PlayerCameraManager->GetCameraRotation();
-
-		FRotator WidgetComponentRotator = FRotator(0.f, CameraRotation.Yaw + 180.f, 0.f);
-		WidgetContainer->SetWorldRotation(WidgetComponentRotator);
-	}
 }

@@ -36,24 +36,26 @@ void UAsyncAction_PushContentToLayerForPlayer::Activate()
 	if (UPrimaryGameLayout* RootLayout = UCommonUIExtension::GetPrimaryGameLayout(OwningPlayerPtr.Get()))
 	{
 		TWeakObjectPtr<UAsyncAction_PushContentToLayerForPlayer> WeakThis = this;
-		StreamingHandle = RootLayout->PushWidgetToLayerStackAsync<UCommonActivatableWidget>(LayerName, bSuspendInputUntilComplete, WidgetClass, [this, WeakThis](EAsyncWidgetLayerState State, UCommonActivatableWidget* Widget) {
-			if (WeakThis.IsValid())
+		StreamingHandle = RootLayout->PushWidgetToLayerStackAsync<UCommonActivatableWidget>(LayerName, bSuspendInputUntilComplete, WidgetClass,
+			[this, WeakThis](EAsyncWidgetLayerState State, UCommonActivatableWidget* Widget)
 			{
-				switch (State)
+				if (WeakThis.IsValid())
 				{
-				case EAsyncWidgetLayerState::Initialize:
-					BeforePush.Broadcast(Widget);
-					break;
-				case EAsyncWidgetLayerState::AfterPush:
-					AfterPush.Broadcast(Widget);
-					SetReadyToDestroy();
-					break;
-				case EAsyncWidgetLayerState::Canceled:
-					SetReadyToDestroy();
-					break;
+					switch (State)
+					{
+					case EAsyncWidgetLayerState::Initialize:
+						BeforePush.Broadcast(Widget);
+						break;
+					case EAsyncWidgetLayerState::AfterPush:
+						AfterPush.Broadcast(Widget);
+						SetReadyToDestroy();
+						break;
+					case EAsyncWidgetLayerState::Canceled:
+						SetReadyToDestroy();
+						break;
+					}
 				}
-			}
-			SetReadyToDestroy();
+				SetReadyToDestroy();
 			});
 	}
 	else

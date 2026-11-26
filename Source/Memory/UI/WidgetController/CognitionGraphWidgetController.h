@@ -8,6 +8,8 @@
 #include "Memory/MemoryType.h"//
 #include "CognitionGraphWidgetController.generated.h"
 
+struct FGeneratedBehaviorCognition;
+
 DECLARE_MULTICAST_DELEGATE_OneParam(FUpdateCognitionMenu, const TGeneratedCharacterBehaviorsType&);
 
 /**

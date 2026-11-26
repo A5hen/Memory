@@ -8,10 +8,7 @@
 #include "Memory/Interaction/InteractionOption.h"//
 #include "InteractableActor.generated.h"
 
-class UWidgetComponent;
 class USphereComponent;
-
-class UOptionWidget;
 
 UCLASS()
 class MEMORY_API AInteractableActor : public AActor, public IInteractableTarget
@@ -32,23 +29,11 @@ protected:
 	virtual void BeginPlay() override;
 	virtual void Destroyed() override;
 
-	void FacingPlayer();
-
 protected:
 
 	UPROPERTY(VisibleAnywhere)
-	TObjectPtr<USphereComponent> RootSphere;
-
-	UPROPERTY(VisibleAnywhere)
-	TObjectPtr<UWidgetComponent> WidgetContainer;
+	TObjectPtr<USphereComponent> InteractionSphere;
 
 	UPROPERTY(EditDefaultsOnly, Category = "InteractableActor|Option")
 	TArray<FInteractionOption> InteractionOptions;
-
-	UPROPERTY(EditDefaultsOnly, Category = "InteractableActor|Option")
-	TSubclassOf<UOptionWidget> OptionWidgetClass;
-
-	FTimerHandle TimerHandle;
-
-	bool bShowOption = false;
 };

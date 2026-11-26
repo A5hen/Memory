@@ -21,8 +21,8 @@ public:
 public:
 
 	FGameplayTag Ability_Interact;
-	FGameplayTag Ability_Extra_Up;
-	FGameplayTag Ability_Extra_Down;
+	FGameplayTag Ability_SwitchOption_Up;
+	FGameplayTag Ability_SwitchOption_Down;
 
 	FGameplayTag State_Interacting;
 

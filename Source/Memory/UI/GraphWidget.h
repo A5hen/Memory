@@ -23,8 +23,6 @@ public:
 
 	virtual void ClearGraph();
 
-	void SetRenderTranslation(const FVector2D& NewTranslation);
-
 	float GetGraphScale() const { return GraphScale; }
 	void ScaleGraph(float DeltaScale);
 

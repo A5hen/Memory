@@ -13,12 +13,12 @@ void FMemoryGameplayTags::InitializeNativeGameplayTags()
         FName("Ability.Interact"),
         FString("Interact Ability"));
 
-    GameplayTags.Ability_Extra_Up = UGameplayTagsManager::Get().AddNativeGameplayTag(
-        FName("Ability.Extra.Up"),
+    GameplayTags.Ability_SwitchOption_Up = UGameplayTagsManager::Get().AddNativeGameplayTag(
+        FName("Ability.SwitchOption.Up"),
         FString("Increase the option index"));
 
-    GameplayTags.Ability_Extra_Down = UGameplayTagsManager::Get().AddNativeGameplayTag(
-        FName("Ability.Extra.Down"),
+    GameplayTags.Ability_SwitchOption_Down = UGameplayTagsManager::Get().AddNativeGameplayTag(
+        FName("Ability.SwitchOption.Down"),
         FString("Decrease the option index"));
 
     GameplayTags.State_Interacting = UGameplayTagsManager::Get().AddNativeGameplayTag(

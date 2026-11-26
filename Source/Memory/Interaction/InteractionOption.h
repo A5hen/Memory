@@ -30,6 +30,8 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	TSubclassOf<UGameplayAbility> InteractionAbilityToGrant;
 
+	// - OR -
+
 	//(2) Allow the object we're interacting with to have its own ability system and interaction ability, that we can activate instead.
 
 	/*The ability system on the target that can be used for the TargetInteractionHandle and sending the event, if needed*/
@@ -40,6 +42,12 @@ public:
 	/** The ability spec to activate on the object for this option. */
 	UPROPERTY(BlueprintReadOnly)
 	FGameplayAbilitySpecHandle TargetInteractionAbilityHandle;
+
+	// UI
+
+	/** The widget to show for this kind of interaction. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	TSoftClassPtr<UUserWidget> InteractionWidgetClass;
 
 public:
 

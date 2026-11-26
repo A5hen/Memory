@@ -26,7 +26,7 @@ void AMemoryPlayerController::PostProcessInput(const float DeltaTime, const bool
 
 void AMemoryPlayerController::SwitchToInteractionCamera_Implementation(AActor* TargetActor)
 {
-    if(TargetActor)
+    if (TargetActor)
     {
         SetViewTargetWithBlend(TargetActor, 0.35, EViewTargetBlendFunction::VTBlend_Cubic);
     }

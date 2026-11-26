@@ -7,6 +7,10 @@
 #include "GameplayTagContainer.h"//
 #include "MemoryGameplayAbility.generated.h"
 
+class UMemoryAbilitySystemComponent;
+class AMemoryPlayerController;
+class AMemoryCharacter;
+
 UENUM(BlueprintType)
 enum class EMemoryAbilityActivationPolicy : uint8
 {
@@ -27,10 +31,21 @@ class MEMORY_API UMemoryGameplayAbility : public UGameplayAbility
 
 public:
 
-	virtual void ExtraInputPressed(const FGameplayTag& ExtraInputTag);
+	UMemoryGameplayAbility(const FObjectInitializer& ObjectInitializer = FObjectInitializer::Get());
+
+	UFUNCTION(BlueprintCallable, Category = "Memory|Ability")
+	UMemoryAbilitySystemComponent* GetMemoryAbilitySystemComponentFromActorInfo() const;
+
+	UFUNCTION(BlueprintCallable, Category = "Memory|Ability")
+	AMemoryPlayerController* GetMemoryPlayerControllerFromActorInfo() const;
+
+	UFUNCTION(BlueprintCallable, Category = "Memory|Ability")
+	AController* GetControllerFromActorInfo() const;
+
+	UFUNCTION(BlueprintCallable, Category = "Memory|Ability")
+	AMemoryCharacter* GetMemoryCharacterFromActorInfo() const;
 
 	EMemoryAbilityActivationPolicy GetActivationPolicy() const { return ActivationPolicy; }
-	const FGameplayTagContainer& GetExtraInputTags() const { return ExtraInputTags; }
 	
 	void TryActivateAbilityOnSpawn(const FGameplayAbilityActorInfo* ActorInfo, const FGameplayAbilitySpec& Spec) const;
 
@@ -43,7 +58,4 @@ protected:
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "AbilityActivationPolicy")
 	EMemoryAbilityActivationPolicy ActivationPolicy = EMemoryAbilityActivationPolicy::OnInputTriggered;
-
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "ExtraInput")
-	FGameplayTagContainer ExtraInputTags = FGameplayTagContainer();
 };

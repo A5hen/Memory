@@ -31,12 +31,16 @@ TSharedRef<ISlateRun> FHoverDecorator::Create(const TSharedRef<class FTextLayout
 
 	const FTextBlockStyle& TextStyle = Owner->GetCurrentDefaultTextStyle();
 
+	//
 	UDataTable* TextStyleSet = Owner->GetTextStyleSet();
 	const FRichTextStyleRow* UnhoveredStyle = TextStyleSet->FindRow<FRichTextStyleRow>(FName("E_Unhovered"), TEXT("Can't find row: E_Unhovered"));
+	//
 
 	TSharedPtr<ISlateRun> SlateRun;
 
 	TSharedPtr<SWidget> DecoratorWidget;
+
+	//
 	if (UnhoveredStyle)
 	{
 		DecoratorWidget = CreateDecoratorWidget(RunInfo, UnhoveredStyle->TextStyle);
@@ -45,6 +49,7 @@ TSharedRef<ISlateRun> FHoverDecorator::Create(const TSharedRef<class FTextLayout
 	{
 		DecoratorWidget = CreateDecoratorWidget(RunInfo, TextStyle);
 	}
+	//
 
 	if (DecoratorWidget.IsValid())
 	{

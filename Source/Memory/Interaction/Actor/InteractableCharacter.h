@@ -8,11 +8,8 @@
 #include "Memory/Interaction/InteractionOption.h"//
 #include "InteractableCharacter.generated.h"
 
-class UWidgetComponent;
 class USphereComponent;
 class UCameraComponent;
-
-class UOptionWidget;
 
 class UBehaviorTree;
 class AMemoryAIController;
@@ -31,8 +28,6 @@ public:
 
 	/*~InteractableTarget Interface*/
 	virtual void GatherInteractionOptions(const FInteractionQuery& InteractQuery, FInteractionOptionBuilder& OptionBuilder) override;
-	virtual void DisplayOption(int32 OptionIndex, bool bDisplay) override;
-	virtual void SelectOption(int32 OptionIndex, bool bSelect) override;
 
 	virtual FGameplayTag GetActorTag()const override;
 
@@ -57,18 +52,10 @@ protected:
 	UFUNCTION()
 	void OnInteractionSphereEndOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex);
 
-	void FacingPlayer();
-
 protected:
 	
 	UPROPERTY(EditAnywhere, Category = "InteractableCharacter")
 	FGameplayTag CharacterTag;
-
-	UPROPERTY(VisibleAnywhere)
-	TObjectPtr<USphereComponent> RootSphere;
-
-	UPROPERTY(VisibleAnywhere)
-	TObjectPtr<UWidgetComponent> WidgetContainer;
 
 	UPROPERTY(VisibleAnywhere)
 	TObjectPtr<USphereComponent> InteractionSphere;
@@ -76,15 +63,8 @@ protected:
 	UPROPERTY(EditDefaultsOnly, Category = "InteractableCharacter|Option")
 	TArray<FInteractionOption> InteractionOptions;
 
-	UPROPERTY(EditDefaultsOnly, Category = "InteractableCharacter|Option")
-	TSubclassOf<UOptionWidget> OptionWidgetClass;
-
 	UPROPERTY(VisibleAnywhere, Category = "Camera")
 	TObjectPtr<UCameraComponent> InteractionCamera;
-
-	FTimerHandle TimerHandle;
-
-	bool bTimerSet = false;
 
 	bool bInteractable = false;
 

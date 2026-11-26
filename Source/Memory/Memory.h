@@ -5,12 +5,3 @@
 #include "CoreMinimal.h"
 
 #define ECC_Interaction ECC_GameTraceChannel1
-
-UENUM(BlueprintType)
-enum class EActionType : uint8
-{
-	Dialogue,
-	Selection,
-	Move,
-	None,
-};

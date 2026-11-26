@@ -33,13 +33,9 @@ protected:
 
 protected:
 
-	FGameplayTag InputTag_Pressed = FGameplayTag();
-
 	TArray<FGameplayAbilitySpecHandle> InputPressedSpecHandles;
 
 	TArray<FGameplayAbilitySpecHandle> InputReleasedSpecHandles;
 
 	TArray<FGameplayAbilitySpecHandle> InputHeldSpecHandles;
-
-	TArray<FGameplayAbilitySpecHandle> ExtraInputSpecHandles;
 };

@@ -3,34 +3,11 @@
 
 #include "MemoryGameplayAbility_Interact.h"
 #include "AbilitySystemComponent.h"//
+#include "AbilitySystemBlueprintLibrary.h"//
 #include "Memory/Interaction/Tasks/AT_GrantNearbyInteractions.h"//
 #include "Memory/Interaction/InteractableTarget.h"//
 #include "Memory/Interaction/InteractionStatic.h"
 #include "Memory/MemoryGameplayTag.h"//
-
-void UMemoryGameplayAbility_Interact::ExtraInputPressed(const FGameplayTag& ExtraInputTag)
-{
-	const FMemoryGameplayTags& GameplayTags = FMemoryGameplayTags::Get();
-
-	if (SelectedIndex == -1 || Options.Num() < 2)return;
-
-	SelectOption_Check(Options[SelectedIndex], false);
-
-	if (ExtraInputTag.MatchesTagExact(GameplayTags.Ability_Extra_Up))
-	{
-		if (SelectedIndex == 0)return;
-		
-		SelectedIndex = FMath::Max(0, SelectedIndex - 1);
-	}
-	else if (ExtraInputTag.MatchesTagExact(GameplayTags.Ability_Extra_Down))
-	{
-		if (SelectedIndex == Options.Num() - 1)return;
-
-		SelectedIndex = FMath::Max(Options.Num() - 1, SelectedIndex + 1);
-	}
-
-	SelectOption_Check(Options[SelectedIndex], true);
-}
 
 void UMemoryGameplayAbility_Interact::ActivateAbility(
 	const FGameplayAbilitySpecHandle Handle,
@@ -46,49 +23,12 @@ void UMemoryGameplayAbility_Interact::ActivateAbility(
 
 void UMemoryGameplayAbility_Interact::UpdateInteractions(const TArray<FInteractionOption>& InteractiveOptions)
 {
-	if (SelectedIndex != -1)
-	{
-		if (!InteractiveOptions.Contains(Options[SelectedIndex]))
-		{
-			SelectOption_Check(Options[SelectedIndex], false);
-			SelectedIndex = -1;
-		}
-		else
-		{
-			SelectedIndex = InteractiveOptions.Find(Options[SelectedIndex]);
-		}
-	}
-
-	for (const FInteractionOption& Option : InteractiveOptions)
-	{
-		if (!Options.Contains(Option))
-		{
-			DisplayOption_Check(Option, true);
-			Options.Remove(Option);
-		}
-	}
-
-	for (const FInteractionOption& Option : Options)
-	{
-		DisplayOption_Check(Option, false);
-	}
-
 	Options = InteractiveOptions;
-
-	if (SelectedIndex == -1 && Options.Num() != 0)
-	{
-		SelectedIndex = 0;
-	}
-
-	if (SelectedIndex != -1)
-	{
-		SelectOption_Check(Options[SelectedIndex], true);
-	}
 }
 
 void UMemoryGameplayAbility_Interact::TriggerInteraction()
 {
-	if (Options.Num() == 0)
+	if (Options.Num() == 0 || SelectedIndex == -1)
 	{
 		return;
 	}
@@ -120,21 +60,5 @@ void UMemoryGameplayAbility_Interact::TriggerInteraction()
 			FGameplayTag(),
 			&Payload,
 			*InteractionOption.TargetAbilitySystem);
-	}
-}
-
-void UMemoryGameplayAbility_Interact::DisplayOption_Check(const FInteractionOption& Option, bool bDisplay)
-{
-	if (Option.InteractableTarget)
-	{
-		Option.InteractableTarget->DisplayOption(Option.OptionIndex, bDisplay);
-	}
-}
-
-void UMemoryGameplayAbility_Interact::SelectOption_Check(const FInteractionOption& Option, bool bSelect)
-{
-	if (Option.InteractableTarget)
-	{
-		Option.InteractableTarget->SelectOption(Option.OptionIndex, bSelect);
 	}
 }

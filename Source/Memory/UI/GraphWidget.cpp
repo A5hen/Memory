@@ -10,14 +10,6 @@ void UGraphWidget::ClearGraph()
 {
 }
 
-void UGraphWidget::SetRenderTranslation(const FVector2D& NewTranslation)
-{
-	FWidgetTransform CurrentWidgetTranform = GetRenderTransform();
-	CurrentWidgetTranform.Translation = NewTranslation;
-
-	SetRenderTransform(CurrentWidgetTranform);
-}
-
 void UGraphWidget::ScaleGraph(float DeltaScale)
 {
 	if (DeltaScale < 0)

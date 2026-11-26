@@ -2,33 +2,21 @@
 
 
 #include "InteractableCharacter.h"
-#include "Components/WidgetComponent.h"//
-#include "Components/SphereComponent.h"//
 #include "Camera/CameraComponent.h"//
+#include "Components/SphereComponent.h"//
 #include "BehaviorTree/BehaviorTree.h"//
 #include "BehaviorTree/BlackboardComponent.h"//
-#include "Memory/UI/OptionWidgetContainer.h"//
-#include "Memory/UI/OptionWidget.h"//
 #include "Memory/AI/MemoryAIController.h"//
 
 AInteractableCharacter::AInteractableCharacter()
 {
 	PrimaryActorTick.bCanEverTick = false;
 
-	RootSphere = CreateDefaultSubobject<USphereComponent>("RootSphere");
-	RootSphere->SetupAttachment(GetRootComponent());
-
-	WidgetContainer = CreateDefaultSubobject<UWidgetComponent>("WidgetContainer");
-	WidgetContainer->SetupAttachment(RootSphere);
-
 	InteractionSphere = CreateDefaultSubobject<USphereComponent>("InteractionSphere");
-	InteractionSphere->SetupAttachment(RootSphere);
+	InteractionSphere->SetupAttachment(GetRootComponent());
 
 	InteractionCamera = CreateDefaultSubobject<UCameraComponent>("InteractionCamera");
-	InteractionCamera->SetupAttachment(RootSphere);
-
-	WidgetContainer->SetWidgetSpace(EWidgetSpace::World);
-	WidgetContainer->SetVisibility(false);
+	InteractionCamera->SetupAttachment(GetRootComponent());
 }
 
 void AInteractableCharacter::Tick(float DeltaTime)
@@ -56,27 +44,10 @@ void AInteractableCharacter::BeginPlay()
 
 	InteractionSphere->OnComponentBeginOverlap.AddDynamic(this, &AInteractableCharacter::OnInteractionSphereBeginOverlap);
 	InteractionSphere->OnComponentEndOverlap.AddDynamic(this, &AInteractableCharacter::OnInteractionSphereEndOverlap);
-
-	UOptionWidgetContainer* OptionContainer = Cast<UOptionWidgetContainer>(WidgetContainer->GetUserWidgetObject());
-	if (OptionContainer)
-	{
-		for (const FInteractionOption& InteractionOption : InteractionOptions)
-		{
-			UOptionWidget* OptionWidget = CreateWidget<UOptionWidget>(GetWorld(), OptionWidgetClass);
-			OptionWidget->SetOptionText(InteractionOption.Option);
-
-			OptionContainer->AddOptionWidget(InteractionOption.OptionIndex, OptionWidget);
-		}
-	}
 }
 
 void AInteractableCharacter::Destroyed()
 {
-	if (UWorld* World = GetWorld())
-	{
-		World->GetTimerManager().ClearTimer(TimerHandle);
-	}
-
 	Super::Destroyed();
 }
 
@@ -96,17 +67,6 @@ void AInteractableCharacter::OnInteractionSphereEndOverlap(UPrimitiveComponent* 
 	}
 }
 
-void AInteractableCharacter::FacingPlayer()
-{
-	if (UWorld* World = GetWorld())
-	{
-		FRotator CameraRotation = World->GetFirstPlayerController()->PlayerCameraManager->GetCameraRotation();
-
-		FRotator WidgetComponentRotator = FRotator(0.f, CameraRotation.Yaw + 180.f, 0.f);
-		WidgetContainer->SetWorldRotation(WidgetComponentRotator);
-	}
-}
-
 void AInteractableCharacter::GatherInteractionOptions(const FInteractionQuery& InteractQuery, FInteractionOptionBuilder& OptionBuilder)
 {
 	if (bInteractable)
@@ -116,45 +76,6 @@ void AInteractableCharacter::GatherInteractionOptions(const FInteractionQuery& I
 			OptionBuilder.AddInteractionOption(Option);
 		}
 	}
-}
-
-void AInteractableCharacter::DisplayOption(int32 OptionIndex, bool bDisplay)
-{
-	UOptionWidgetContainer* OptionContainer = Cast<UOptionWidgetContainer>(WidgetContainer->GetUserWidgetObject());
-	OptionContainer->DisplayOptionWidget(OptionIndex, bDisplay);
-
-	if (UWorld* World = GetWorld())
-	{
-		if (OptionContainer->IsAnyOptionDisplayed())
-		{
-			if (WidgetContainer->IsVisible() == false)
-			{
-				WidgetContainer->SetVisibility(true);
-			}
-
-			if (!bTimerSet)
-			{
-				World->GetTimerManager().SetTimer(TimerHandle, this, &AInteractableCharacter::FacingPlayer, 0.01f, true, 0.f);
-				bTimerSet = true;
-			}
-		}
-		else
-		{
-			if (WidgetContainer->IsVisible() != false)
-			{
-				WidgetContainer->SetVisibility(false);
-			}
-
-			if (bTimerSet)
-			{
-				World->GetTimerManager().ClearTimer(TimerHandle);
-			}
-		}
-	}
-}
-
-void AInteractableCharacter::SelectOption(int32 OptionIndex, bool bSelect)
-{
 }
 
 FGameplayTag AInteractableCharacter::GetActorTag() const

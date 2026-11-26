@@ -5,7 +5,7 @@
 #include "CoreMinimal.h"
 #include "Kismet/BlueprintAsyncActionBase.h"
 #include "GameplayTagContainer.h"//
-#include "Memory.h"//
+#include "Memory/MemoryType.h"//
 #include "EventAsyncAction.generated.h"
 
 class UMemoryEventDefinition;

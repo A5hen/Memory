@@ -19,6 +19,8 @@ struct FDialogueOptionEffect
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	int32 BranchToJump = -1;
+
+	//Other effects
 };
 
 USTRUCT(BlueprintType)
@@ -98,9 +100,6 @@ public:
 
 	/*InteractionOption*/
 	virtual void GatherInteractionOptions(const FInteractionQuery& InteractQuery, FInteractionOptionBuilder& OptionBuilder) = 0;
-
-	virtual void DisplayOption(int32 OptionIndex, bool bDisplay) {}
-	virtual void SelectOption(int32 OptionIndex, bool bSelect) {}
 	/*InteractionOption*/
 
 	virtual FGameplayTag GetActorTag() const { return FGameplayTag(); }

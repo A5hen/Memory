@@ -15,10 +15,6 @@ class MEMORY_API UMemoryGameplayAbility_Interact : public UMemoryGameplayAbility
 {
 	GENERATED_BODY()
 
-public:
-
-	virtual void ExtraInputPressed(const FGameplayTag& ExtraInputTag) override;
-
 protected:
 
 	virtual void ActivateAbility(const FGameplayAbilitySpecHandle Handle,
@@ -30,9 +26,6 @@ protected:
 
 	UFUNCTION(BlueprintCallable, Category = "GA_Interact")
 	void TriggerInteraction();
-
-	void DisplayOption_Check(const FInteractionOption& Option, bool bDisplay);
-	void SelectOption_Check(const FInteractionOption& Option, bool bSelect);
 
 protected:
 

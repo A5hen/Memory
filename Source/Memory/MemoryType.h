@@ -6,6 +6,15 @@
 #include "GameplayTagContainer.h"//
 #include "MemoryType.generated.h"//
 
+UENUM(BlueprintType)
+enum class EActionType : uint8
+{
+	Dialogue,
+	Selection,
+	Move,
+	None,
+};
+
 struct FGeneratedBehavior;
 struct FExperiencedEventInfomation;
 

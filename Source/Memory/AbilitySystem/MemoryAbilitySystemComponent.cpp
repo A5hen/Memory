@@ -20,8 +20,6 @@ void UMemoryAbilitySystemComponent::AbilityInputTagPressed(const FGameplayTag& I
 {
 	if (InputTag.IsValid())
 	{
-		InputTag_Pressed = InputTag;
-
 		for (const FGameplayAbilitySpec& Spec : GetActivatableAbilities())
 		{
 			if (Spec.Ability)
@@ -30,14 +28,6 @@ void UMemoryAbilitySystemComponent::AbilityInputTagPressed(const FGameplayTag& I
 				{
 					InputPressedSpecHandles.AddUnique(Spec.Handle);
 					InputHeldSpecHandles.AddUnique(Spec.Handle);
-				}
-				else
-				{
-					const UMemoryGameplayAbility* MemoryAbilityCDO = CastChecked<UMemoryGameplayAbility>(Spec.Ability);
-					if (MemoryAbilityCDO && MemoryAbilityCDO->GetExtraInputTags().HasTagExact(InputTag))
-					{
-						ExtraInputSpecHandles.AddUnique(Spec.Handle);
-					}
 				}
 			}
 		}
@@ -87,28 +77,6 @@ void UMemoryAbilitySystemComponent::ProcessAbilityInput(float DeltaTime, bool bG
 		}
 	}
 
-	for (const FGameplayAbilitySpecHandle& SpecHandle : ExtraInputSpecHandles)
-	{
-		if (FGameplayAbilitySpec* Spec = FindAbilitySpecFromHandle(SpecHandle))
-		{
-			if (Spec->IsActive())
-			{
-				UMemoryGameplayAbility* MemoryAbilityCDO = CastChecked<UMemoryGameplayAbility>(Spec->Ability);
-				if (MemoryAbilityCDO->GetInstancingPolicy() != EGameplayAbilityInstancingPolicy::NonInstanced)
-				{
-					TArray<UGameplayAbility*> Instances = Spec->GetAbilityInstances();
-					for (UGameplayAbility* AbilityInstance : Instances)
-					{
-						UMemoryGameplayAbility* MemoryAbilityInstance = CastChecked<UMemoryGameplayAbility>(AbilityInstance);
-
-						MemoryAbilityInstance->ExtraInputPressed(InputTag_Pressed);
-					}
-				}
-				
-			}
-		}
-	}
-
 	for (const FGameplayAbilitySpecHandle& SpecHandle : InputPressedSpecHandles)
 	{
 		if (FGameplayAbilitySpec* Spec = FindAbilitySpecFromHandle(SpecHandle))
@@ -120,7 +88,6 @@ void UMemoryAbilitySystemComponent::ProcessAbilityInput(float DeltaTime, bool bG
 			else
 			{
 				const UMemoryGameplayAbility* MemoryAbilityCDO = CastChecked<UMemoryGameplayAbility>(Spec->Ability);
-
 				if (MemoryAbilityCDO->GetActivationPolicy() == EMemoryAbilityActivationPolicy::OnInputTriggered)
 				{
 					AbilitiesToActivate.AddUnique(Spec->Handle);
@@ -129,7 +96,7 @@ void UMemoryAbilitySystemComponent::ProcessAbilityInput(float DeltaTime, bool bG
 		}
 	}
 
-	for(const FGameplayAbilitySpecHandle& SpecHandle : AbilitiesToActivate)
+	for (const FGameplayAbilitySpecHandle& SpecHandle : AbilitiesToActivate)
 	{
 		TryActivateAbility(SpecHandle);
 	}
@@ -147,8 +114,6 @@ void UMemoryAbilitySystemComponent::ProcessAbilityInput(float DeltaTime, bool bG
 
 	InputPressedSpecHandles.Reset();
 	InputReleasedSpecHandles.Reset();
-
-	ExtraInputSpecHandles.Reset();
 }
 
 void UMemoryAbilitySystemComponent::ClearAbilityInput()
@@ -156,8 +121,6 @@ void UMemoryAbilitySystemComponent::ClearAbilityInput()
 	InputPressedSpecHandles.Reset();
 	InputReleasedSpecHandles.Reset();
 	InputHeldSpecHandles.Reset();
-
-	ExtraInputSpecHandles.Reset();
 }
 
 void UMemoryAbilitySystemComponent::TryActivateAbilitiesOnSpawn()

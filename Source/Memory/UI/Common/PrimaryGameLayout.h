@@ -45,20 +45,23 @@ public:
 		const FName SuspendInputToken = bSuspendInputUntilComplete ? UCommonUIExtension::SuspendInputForPlayer(GetOwningPlayer(), NAME_PushingWidgetToLayer) : NAME_None;
 
 		FStreamableManager& StreamableManager = UAssetManager::Get().GetStreamableManager();
-		TSharedPtr<FStreamableHandle> StreamingHandle = StreamableManager.RequestAsyncLoad(ActivatableWidgetClass.ToSoftObjectPath(), FStreamableDelegate::CreateWeakLambda(this,
-			[this, LayerTag, ActivatableWidgetClass, StateFunc, SuspendInputToken]()
-			{
-				UCommonUIExtension::ResumeInputForPlayer(GetOwningPlayer(), SuspendInputToken);
 
-				ActivatableWidgetT* Widget = PushWidgetToLayerStack<ActivatableWidgetT>
-					(LayerTag, ActivatableWidgetClass.Get(), [StateFunc](ActivatableWidgetT& WidgetToInit)
-						{
-							StateFunc(EAsyncWidgetLayerState::Initialize, &WidgetToInit);
-						}
-					);
+		TSharedPtr<FStreamableHandle> StreamingHandle = StreamableManager.RequestAsyncLoad(ActivatableWidgetClass.ToSoftObjectPath(),
+			FStreamableDelegate::CreateWeakLambda
+			(this, [this, LayerTag, ActivatableWidgetClass, StateFunc, SuspendInputToken]()
+				{
+					UCommonUIExtension::ResumeInputForPlayer(GetOwningPlayer(), SuspendInputToken);
 
-				StateFunc(EAsyncWidgetLayerState::AfterPush, Widget);
-			})
+					ActivatableWidgetT* Widget = PushWidgetToLayerStack<ActivatableWidgetT>
+						(LayerTag, ActivatableWidgetClass.Get(), [StateFunc](ActivatableWidgetT& WidgetToInit)
+							{
+								StateFunc(EAsyncWidgetLayerState::Initialize, &WidgetToInit);
+							}
+						);
+
+					StateFunc(EAsyncWidgetLayerState::AfterPush, Widget);
+				}
+			)
 		);
 
 		StreamingHandle->BindCancelDelegate(FStreamableDelegate::CreateWeakLambda(this,

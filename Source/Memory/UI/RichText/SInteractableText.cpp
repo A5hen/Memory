@@ -54,7 +54,7 @@ void SInteractableText::Construct(const FArguments& InArgs)
 					{
 						if (APlayerController* PlayerController = UGameplayStatics::GetPlayerController(Owner.Get(), 0))
 						{
-							UCommonUIExtension::PushExplanationToLayerForPlayer(PlayerController);
+							//UCommonUIExtension::PushExplanationToLayerForPlayer(PlayerController);
 						}
 					}
 					return FReply::Handled();
